@@ -11,6 +11,10 @@ Hi there! I'm **Britney Lu**, a **Computer Science major & Economics minor** at 
 - **Interests** – UX/UI, app dev, & web design  
 
 ## Tech Stack 💻  
-`Java` | `Python` | `HTML/CSS` | `JavaScript` | `C`
+
+- **Portfolio website:** HTML, CSS, vanilla JavaScript, Font Awesome, Web3Forms, and GitHub Pages
+- **App development:** Dart / Flutter, Swift / SwiftUI / AppKit, and Java
+- **Backend & data:** Firebase Authentication, Cloud Firestore, Python / Pandas, and C
+- **Design & prototyping:** Figma
 
 Let’s connect! 🚀  
