@@ -409,6 +409,13 @@ nav ul li.active-nav a {
     transition: transform 0.5s ease;
 }
 
+.work img.pockit-image {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 22%;
+}
+
 .work:hover {
     box-shadow: 0 8px 30px rgba(31,81,255,0.15);
 }
