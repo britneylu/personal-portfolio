@@ -9,83 +9,119 @@
     <link rel="icon" type="image/png" href="./static/images/favicon.png">
     <link rel="stylesheet" href="./static/css/style.css">
     <script src="https://kit.fontawesome.com/1c6782a8ec.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap">
 </head>
-
-<div id="resume-modal" class="modal-overlay" onclick="closeResume()">
-    <div class="modal-box" onclick="event.stopPropagation()">
-        <div class="modal-header">
-            <span>Britney Lu — Resume</span>
-            <div class="modal-actions">
-                <a href="./static/images/britney-lu-resume.pdf" download class="btn btn2">Download</a>
-                <i class="fa-solid fa-xmark" onclick="closeResume()"></i>
+<body id="top">
+    <header id="header" class="container">
+        <nav>
+            <a class="brand" href="#top">Britney Lu</a>
+            <a href="#about">About</a>
+            <a href="#portfolio">Work</a>
+            <a href="#whatido">What I do</a>
+            <a href="#contact">Contact</a>
+            <div class="tools">
+                <select id="theme" aria-label="Color theme">
+                    <option value="midnight">Midnight</option>
+                    <option value="daylight">Daylight</option>
+                    <option value="terminal">Terminal</option>
+                </select>
+                <button id="launch" aria-label="Open commands" aria-keyshortcuts="/" title="Commands (/)">⌘ /</button>
             </div>
-        </div>
-        <iframe src="./static/images/britney-lu-resume.pdf" class="resume-frame"></iframe>
-    </div>
-</div>
-
-<body>
-    <header id="header">
-        <div class="container">
-            <nav>
-                <a href="#header">
-                    <img src="./static/images/trans_logo.png" class="logo" alt="Logo">
-                </a>
-                <ul id="sidemenu">
-                    <li><a href="#header">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#whatido">What I Do</a></li>
-                    <li><a href="#portfolio">Portfolio</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                    <i class="fas fa-times" onclick="closemenu()"></i>
-                </ul>
-                <i class="fas fa-bars" onclick="openmenu()"></i>
-            </nav>
-            <div class="header-text">
-                <p>Undergraduate Student<br>Studying Computer Science</p>
-                <h1>Hi, I'm <span>Britney</span></h1>
-            </div>
-        </div>
+        </nav>
     </header>
-
+    <div class="hero container">
+        <h1>Hi, I’m <em>Britney.</em></h1>
+        <div class="intro">
+            <div class="questions">
+                <button id="question" aria-expanded="false" aria-controls="perspective">
+                    <span data-answer="Something useful, hopefully. Something delightful, ideally.">What are we building?</span>
+                    <span data-answer="When you’re in a hurry and the next step is still obvious." hidden>When does it matter?</span>
+                    <span data-answer="I look for the moment someone pauses and asks, “Wait, what do I click?”" hidden>Where is the friction?</span>
+                    <span data-answer="A few extra clicks add up when you do the same thing every day." hidden>Why does it matter?</span>
+                    <span data-answer="Hand someone the prototype and resist the urge to explain it." hidden>How can we make it better?</span>
+                </button>
+                <button id="next-question" aria-label="Next question">→</button>
+                <p id="perspective" hidden></p>
+            </div>
+            <div class="actions">
+                <a href="#portfolio">View my work ↓</a>
+                <a href="./static/images/britney-lu-resume.pdf" id="resume-link">Résumé ↗</a>
+            </div>
+        </div>
+    </div>
+    <dialog id="palette" aria-label="Commands">
+        <form method="dialog">
+            <label for="query">britney@portfolio ~ %</label>
+            <button>Close ×</button>
+        </form>
+        <input id="query" type="search" placeholder="Find a command…" autocomplete="off" autofocus>
+        <div id="commands">
+            <button data-go="about">About</button>
+            <button data-go="portfolio">Projects</button>
+            <button data-go="experience">Experience</button>
+            <button data-go="education">Education</button>
+            <button data-go="skills">Skills</button>
+            <button data-go="resume">Resume</button>
+            <button data-go="contact">Contact</button>
+            <button data-go="surprise">Surprise me — random project</button>
+        </div>
+        <p id="empty" hidden>No matches. Try “projects”.</p>
+    </dialog>
+    <dialog id="resume-modal">
+        <form method="dialog"><a href="./static/images/britney-lu-resume.pdf" download>Download resume</a><button>Close ×</button></form>
+        <iframe title="Britney Lu’s resume" src="./static/images/britney-lu-resume.pdf"></iframe>
+    </dialog>
     <section id="about">
         <div class="container">
-            <div class="row">
-                <div class="about-col-1">
-                    <img src="./static/images/user.png" alt="Britney Lu">
-                </div>
-                <div class="about-col-2">
-                    <h1 class="sub-title">About Me</h1>
-                    <p>
-                        I am an undergraduate student and Kessler Scholar at the University of Pittsburgh, pursuing a
-                        B.S. in Computer Science with a minor in Economics. I am interested in product-focused
-                        development and enjoy working at the intersection of technology, design, and user needs to build
-                        thoughtful, scalable solutions.
-                    </p>
+            <div class="about-content">
+                <div>
+                    <h2>About me</h2>
+                    <p>I'm a Kessler Scholar studying computer science and economics at the University of Pittsburgh. I like working through the small decisions that shape how an app feels.</p>
 
                     <div class="tab-titles">
-                        <p class="tab-links active-link" data-tab="experience">Experience</p>
-                        <p class="tab-links" data-tab="education">Education</p>
-                        <p class="tab-links" data-tab="skills">Skills</p>
+                        <button class="tab-links active-link" data-tab="experience">Experience</button>
+                        <button class="tab-links" data-tab="education">Education</button>
+                        <button class="tab-links" data-tab="skills">Skills</button>
                     </div>
 
                     <div class="tab-contents active-tab" id="experience">
-                        <ul>
-                            <li><span>June 2026 - August 2026</span><br>Product Management Intern, Epicor</li>
-                            <li><span>September 2024 - April 2026</span><br>Undergraduate Research Assistant, University
-                                of Pittsburgh</li>
-                            <li><span>June 2025 - August 2025</span><br>IT Intern – Systems Development, AAA Club
-                                Alliance</li>
-                            <li><span>February 2024 - April 2024</span><br>Tech Tutor, Vintage Inc.</li>
-                        </ul>
+                        <ol class="timeline" tabindex="0" aria-label="Experience timeline">
+                            <li>
+                                <span>Jun 2026 – Aug 2026</span>
+                                <h3>Product Management Intern</h3>
+                                <p>Epicor</p>
+                            </li>
+                            <li>
+                                <span>Sep 2024 – Apr 2026</span>
+                                <h3>Undergraduate Research Assistant</h3>
+                                <p>University of Pittsburgh</p>
+                            </li>
+                            <li>
+                                <span>Jun 2025 – Aug 2025</span>
+                                <h3>IT Intern – Systems Development</h3>
+                                <p>AAA Club Alliance</p>
+                            </li>
+                            <li>
+                                <span>Feb 2024 – Apr 2024</span>
+                                <h3>Tech Tutor</h3>
+                                <p>Vintage Inc.</p>
+                            </li>
+                        </ol>
                     </div>
 
                     <div class="tab-contents" id="education">
-                        <ul>
-                            <li><span>August 2023 - May 2027</span><br>B.S. in Computer Science, Minor in Economics,
-                                University of Pittsburgh</li>
-                            <li><span>August 2019 - June 2023</span><br>B.A., Central High School, Philadelphia</li>
-                        </ul>
+                        <ol class="timeline" tabindex="0" aria-label="Education timeline">
+                            <li>
+                                <span>Aug 2023 – May 2027</span>
+                                <h3>University of Pittsburgh</h3>
+                                <p>B.S. in Computer Science, Minor in Economics</p>
+                            </li>
+                            <li>
+                                <span>Aug 2019 – Jun 2023</span>
+                                <h3>Central High School, Philadelphia</h3>
+                                <p>B.A.</p>
+                            </li>
+                        </ol>
                     </div>
 
                     <div class="tab-contents" id="skills">
@@ -102,191 +138,113 @@
         </div>
     </section>
 
+    <section id="portfolio" class="container">
+        <h2>Selected work</h2>
+        <div class="filters" role="group" aria-label="Filter projects">
+            <button aria-pressed="true">All</button>
+            <button aria-pressed="false">Apps</button>
+            <button aria-pressed="false">Web</button>
+            <button aria-pressed="false">Games</button>
+            <button aria-pressed="false">Data</button>
+        </div>
+        <div class="work-list">
+            <a class="work" data-category="Apps" href="https://github.com/britneylu/pockit" target="_blank" rel="noopener noreferrer">
+                <div class="preview" aria-hidden="true"><img src="./static/images/pockit.png" alt=""></div>
+                <h3>Pockit <span aria-hidden="true">↗</span></h3>
+                <p>Track purchases in eight currencies and see how much of your monthly budget is left.</p>
+                <small>Flutter · Dart · Firebase</small>
+            </a>
+            <a class="work" data-category="Apps" href="https://github.com/britneylu/task-receipt" target="_blank" rel="noopener noreferrer">
+                <div class="preview" aria-hidden="true"><img src="./static/images/task_receipt.png" alt=""></div>
+                <h3>Task Receipt <span aria-hidden="true">↗</span></h3>
+                <p>A Mac task manager that turns your to-do list into a receipt and saves it between sessions.</p>
+                <small>SwiftUI · AppKit</small>
+            </a>
+            <a class="work" data-category="Web" href="https://github.com/britneylu/cs1530-Team15-EduExchange" target="_blank" rel="noopener noreferrer">
+                <div class="preview" aria-hidden="true"><img src="./static/images/eduexchange.png" alt=""></div>
+                <h3>EduExchange <span aria-hidden="true">↗</span></h3>
+                <p>A campus marketplace where students can find and share supplies.</p>
+                <small>Web · Campus marketplace</small>
+            </a>
+            <a class="work" data-category="Web" href="https://github.com/britneylu/job-app-tracker" target="_blank" rel="noopener noreferrer">
+                <div class="preview" aria-hidden="true"><img src="./static/images/job_app_tracker.png" alt="" loading="lazy"></div>
+                <h3>Job Application Tracker <span aria-hidden="true">↗</span></h3>
+                <p>Keep application deadlines, notes and interview stages together.</p>
+                <small>Web · Productivity</small>
+            </a>
+            <a class="work" data-category="Games" href="https://github.com/britneylu/The-MacGuffin-Hunter" target="_blank" rel="noopener noreferrer">
+                <div class="preview" aria-hidden="true"><img src="./static/images/macguffin.png" alt="" loading="lazy"></div>
+                <h3>The MacGuffin Hunter <span aria-hidden="true">↗</span></h3>
+                <p>A tile-based game with custom collision detection and pixel rendering.</p>
+                <small>MIPS assembly</small>
+            </a>
+            <a class="work" data-category="Web" href="https://github.com/britneylu/She-Innovates-2024" target="_blank" rel="noopener noreferrer">
+                <div class="preview" aria-hidden="true"><img src="./static/images/savings_app.png" alt="" loading="lazy"></div>
+                <h3>College Budgeting <span aria-hidden="true">↗</span></h3>
+                <p>A budgeting webpage for college students, designed for the She Innovates 2024 hackathon.</p>
+                <small>Web · Figma</small>
+            </a>
+            <a class="work" data-category="Data" href="https://github.com/britneylu/CMPINF0010-finalproject" target="_blank" rel="noopener noreferrer">
+                <div class="preview" aria-hidden="true"><img src="./static/images/pittsburgh.png" alt="" loading="lazy"></div>
+                <h3>Pittsburgh Neighborhood Analysis <span aria-hidden="true">↗</span></h3>
+                <p>An exploration of Pittsburgh neighborhoods using local datasets.</p>
+                <small>Python · pandas</small>
+            </a>
+            <a class="work" data-category="Games" href="https://github.com/britneylu/HangMan" target="_blank" rel="noopener noreferrer">
+                <div class="preview" aria-hidden="true"><img src="./static/images/hangman.png" alt="" loading="lazy"></div>
+                <h3>Hangman <span aria-hidden="true">↗</span></h3>
+                <p>A word game with adjustable difficulty and live stats.</p>
+                <small>Java</small>
+            </a>
+        </div>
+        <a class="more" href="https://github.com/britneylu">More on GitHub ↗</a>
+    </section>
+
     <section id="whatido">
         <div class="container">
-            <h1 class="sub-title">What I Do</h1>
+            <h2>What I do</h2>
             <div class="whatido-list">
                 <div>
                     <i class="fa-solid fa-cube"></i>
-                    <h2>Product Management</h2>
+                    <h3>Product Management</h3>
                     <p>I turn user needs and business goals into product ideas, requirements, and solutions across the
                         product lifecycle.</p>
-                    <details class="whatido-mobile">
-                        <summary>Product Management</summary>
-                        <p>I turn user needs and business goals into product ideas, requirements, and solutions across the
-                        product lifecycle.</p>
-                    </details>
                 </div>
 
                 <div>
                     <i class="fa-solid fa-magnifying-glass-chart"></i>
-                    <h2>Product Discovery</h2>
+                    <h3>Product Discovery</h3>
                     <p>I analyze workflows, gather user feedback, and identify opportunities to improve products and
                         experiences.</p>
-                    <details class="whatido-mobile">
-                        <summary>Product Discovery</summary>
-                        <p>I analyze workflows, gather user feedback, and identify opportunities to improve products and
-                        experiences.</p>
-                    </details>
                 </div>
 
                 <div>
                     <i class="fa-solid fa-pen-ruler"></i>
-                    <h2>UX/UI Design</h2>
+                    <h3>UX/UI Design</h3>
                     <p>I design intuitive interfaces, wireframes, and prototypes with usability, accessibility, and real
                         user needs in mind.</p>
-                    <details class="whatido-mobile">
-                        <summary>UX/UI Design</summary>
-                        <p>I design intuitive interfaces, wireframes, and prototypes with usability, accessibility, and real
-                        user needs in mind.</p>
-                    </details>
                 </div>
 
                 <div>
                     <i class="fa-solid fa-diagram-project"></i>
-                    <h2>Systems & Technology</h2>
+                    <h3>Systems & Technology</h3>
                     <p>I break down complex workflows and technology systems to understand how products, users, and
                         business processes connect.</p>
-                    <details class="whatido-mobile">
-                        <summary>Systems & Technology</summary>
-                        <p>I break down complex workflows and technology systems to understand how products, users, and
-                        business processes connect.</p>
-                    </details>
                 </div>
 
                 <div>
                     <i class="fa-solid fa-chart-simple"></i>
-                    <h2>Data Visualization</h2>
+                    <h3>Data Visualization</h3>
                     <p>I turn data and user feedback into dashboards and visual insights that make complex information
                         easier to understand.</p>
-                    <details class="whatido-mobile">
-                        <summary>Data Visualization</summary>
-                        <p>I turn data and user feedback into dashboards and visual insights that make complex information
-                        easier to understand.</p>
-                    </details>
                 </div>
 
                 <div>
                     <i class="fa-solid fa-code"></i>
-                    <h2>Frontend Development</h2>
+                    <h3>Frontend Development</h3>
                     <p>I build clean, responsive interfaces using HTML, CSS, and JavaScript with usability in mind.</p>
-                    <details class="whatido-mobile">
-                        <summary>Frontend Development</summary>
-                        <p>I build clean, responsive interfaces using HTML, CSS, and JavaScript with usability in mind.</p>
-                    </details>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <section id="portfolio">
-        <div class="container">
-            <h1 class="sub-title">My Projects</h1>
-            <!-- <div class="work-stats">
-                <span>5 Projects</span>
-                <span>·</span>
-                <span>2 Languages</span>
-                <span>·</span>
-                <span>3 Years Building</span>
-            </div> -->
-            <div class="work-list">
-                <div class="work">
-                    <img class="pockit-image" src="./static/images/pockit.png" alt="Pockit App">
-                    <details class="layer work-mobile" open>
-                        <summary><span class="work-tag">APP</span><h3>Pockit</h3></summary>
-                        <p>A Flutter personal finance app for tracking expenses across currencies, setting monthly budgets, and visualizing spending.</p>
-                        <a href="https://github.com/britneylu/pockit" target="_blank" rel="noopener noreferrer" aria-label="View Pockit project">
-                            <span class="project-link-label">View project </span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                        </a>
-                    </details>
-                </div>
-
-                <div class="work">
-                    <img src="./static/images/task_receipt.png" alt="TaskReceipt App">
-                    <details class="layer work-mobile" open>
-                        <summary><span class="work-tag">APP</span><h3>TaskReceipt</h3></summary>
-                        <p>A native macOS task manager built with SwiftUI and AppKit, featuring persistent task tracking
-                            in a receipt-inspired interface.</p>
-                        <a href="https://github.com/britneylu/task-receipt" target="_blank" rel="noopener noreferrer" aria-label="View TaskReceipt project">
-                            <span class="project-link-label">View project </span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                        </a>
-                    </details>
-                </div>
-
-                <div class="work">
-                    <img src="./static/images/eduexchange.png" alt="EduExchange App">
-                    <details class="layer work-mobile" open>
-                        <summary><span class="work-tag">WEB</span><h3>EduExchange</h3></summary>
-                        <p>A web app for connecting students with supplies/resources on campus in a safe and efficient
-                            manner.</p>
-                        <a href="https://github.com/britneylu/cs1530-Team15-EduExchange" target="_blank" rel="noopener noreferrer" aria-label="View EduExchange project">
-                            <span class="project-link-label">View project </span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                        </a>
-                    </details>
-                </div>
-
-                <div class="work">
-                    <img src="./static/images/job_app_tracker.png" alt="Job Application Tracker">
-                    <details class="layer work-mobile" open>
-                        <summary><span class="work-tag">WEB</span><h3>Job Application Tracker</h3></summary>
-                        <p>
-                            A responsive web app for tracking job applications — status, deadlines, and notes in one
-                            place.
-                        </p>
-                        <a href="https://github.com/britneylu/job-app-tracker" target="_blank" rel="noopener noreferrer" aria-label="View Job Application Tracker project">
-                            <span class="project-link-label">View project </span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                        </a>
-                    </details>
-                </div>
-
-                <div class="work">
-                    <img src="./static/images/macguffin.png" alt="The MacGuffin Hunter">
-                    <details class="layer work-mobile" open>
-                        <summary><span class="work-tag">GAME</span><h3>The MacGuffin Hunter</h3></summary>
-                        <p>MIPS assembly tile-based game — low-level logic, collision detection, and pixel rendering
-                            from scratch.</p>
-                        <a href="https://github.com/britneylu/The-MacGuffin-Hunter" target="_blank" rel="noopener noreferrer" aria-label="View The MacGuffin Hunter project">
-                            <span class="project-link-label">View project </span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                        </a>
-                    </details>
-                </div>
-
-                <div class="work">
-                    <img src="./static/images/savings_app.png" alt="College Budgeting App">
-                    <details class="layer work-mobile" open>
-                        <summary><span class="work-tag">WEB</span><h3>College Budgeting App</h3></summary>
-                        <p>Budgeting app designed with Java + Figma for the She Innovates 2024 hackathon.</p>
-                        <a href="https://github.com/britneylu/She-Innovates-2024" target="_blank" rel="noopener noreferrer" aria-label="View College Budgeting App project">
-                            <span class="project-link-label">View project </span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                        </a>
-                    </details>
-                </div>
-
-                <div class="work">
-                    <img src="./static/images/pittsburgh.png" alt="Pittsburgh Neighborhood Analysis">
-                    <details class="layer work-mobile" open>
-                        <summary><span class="work-tag">DATA</span><h3>Pittsburgh Neighborhood Analysis</h3></summary>
-                        <p>Python + Pandas data analysis project exploring Pittsburgh neighborhoods.</p>
-                        <a href="https://github.com/britneylu/CMPINF0010-finalproject" target="_blank" rel="noopener noreferrer" aria-label="View Pittsburgh Neighborhood Analysis project">
-                            <span class="project-link-label">View project </span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                        </a>
-                    </details>
-                </div>
-
-                <div class="work">
-                    <img src="./static/images/hangman.png" alt="Hangman Game">
-                    <details class="layer work-mobile" open>
-                        <summary><span class="work-tag">GAME</span><h3>Hangman</h3></summary>
-                        <p>Java game with difficulty levels and live stats tracking.</p>
-                        <a href="https://github.com/britneylu/HangMan" target="_blank" rel="noopener noreferrer" aria-label="View Hangman project">
-                            <span class="project-link-label">View project </span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                        </a>
-                    </details>
-                </div>
-
-            </div>
-
-            <a href="https://github.com/britneylu" class="btn">See more</a>
         </div>
     </section>
 
@@ -294,29 +252,26 @@
         <div class="container">
             <div class="row">
                 <div class="contact-left">
-                    <h1 class="sub-title">Contact Me</h1>
-                    <p><i class="fa-solid fa-paper-plane"></i> britneylu100@gmail.com</p>
-                    <!-- <p><i class="fa-solid fa-square-phone"></i> (267) 939-9303</p> -->
+                    <h2>Get in touch</h2>
+                    <a class="email" href="mailto:britneylu100@gmail.com">britneylu100@gmail.com ↗</a>
 
                     <div class="social-icons">
-                        <a href="https://github.com/britneylu" target="_blank"><i class="fa-brands fa-github"></i></a>
-                        <a href="https://www.linkedin.com/in/britneylu/" target="_blank"><i
-                                class="fa-brands fa-linkedin"></i></a>
-                        <a href="https://www.instagram.com/britney_lkf/" target="_blank"><i
-                                class="fa-brands fa-instagram"></i></a>
+                        <a href="https://github.com/britneylu" target="_blank">GitHub</a>
+                        <a href="https://www.linkedin.com/in/britneylu/" target="_blank">LinkedIn</a>
+                        <a href="https://www.instagram.com/britney_lkf/" target="_blank">Instagram</a>
                     </div>
 
-                    <a href="javascript:void(0)" onclick="openResume()" class="btn btn2">View Resume</a>
+                    <a href="./static/images/britney-lu-resume.pdf" class="btn btn2">View Resume</a>
                 </div>
 
                 <div class="contact-right">
                     <form id="contact-form">
-                        <input type="text" name="name" placeholder="Your Name" required>
-                        <input type="email" name="email" placeholder="Your Email" required>
-                        <textarea name="message" rows="6" placeholder="Your Message" required></textarea>
+                        <input type="text" name="name" aria-label="Your Name" placeholder="Your Name" required>
+                        <input type="email" name="email" aria-label="Your Email" placeholder="Your Email" required>
+                        <textarea name="message" rows="6" aria-label="Your Message" placeholder="Your Message" required></textarea>
                         <button type="submit" class="btn btn2">Send Message</button>
                     </form>
-                    <span id="msg"></span>
+                    <span id="msg" role="status"></span>
                 </div>
             </div>
         </div>
