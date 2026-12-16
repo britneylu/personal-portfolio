@@ -123,7 +123,7 @@ h1 em { font-style: normal; display: block; color: var(--blue); }
     border-radius: 6px;
     background: var(--frame, #303037);
 }
-.preview img {
+.preview > * {
     width: 46%;
     aspect-ratio: 1;
     object-fit: contain;
@@ -131,7 +131,21 @@ h1 em { font-style: normal; display: block; color: var(--blue); }
     box-shadow: 0 8px 18px #0003, 0 2px 4px #0002;
     transition: transform .3s ease;
 }
-.work:is(:hover, :focus-visible) img { transform: scale(1.04); }
+.preview img[src$="macguffin.png"] {
+    background: #000;
+    padding: 3.5%;
+    image-rendering: pixelated;
+}
+.hangman-icon {
+    overflow: hidden;
+    background: #060606;
+}
+.hangman-icon img {
+    display: block;
+    width: 100%;
+    transform: translate(1.9%, 9.3%);
+}
+.work:is(:hover, :focus-visible) .preview > * { transform: scale(1.04); }
 .work h3 { display: flex; justify-content: space-between; margin: 18px 0 8px; gap: 8px; }
 .work h3 span { color: var(--muted); }
 .work p { font-size: 15px; }
