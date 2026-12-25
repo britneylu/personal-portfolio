@@ -157,6 +157,7 @@ h1 em { font-style: normal; display: block; color: var(--blue); }
 .preview:has(img[src$="job_app_tracker.png"]) { --frame: #38455d; }
 .preview:has(img[src$="macguffin.png"]) { --frame: #454545; }
 .preview:has(img[src$="savings_app.png"]) { --frame: #305d90; }
+.preview:has(img[src$="crisis-nlp.png"]) { --frame: #702f40; }
 .preview:has(img[src$="pittsburgh.png"]) { --frame: #392e50; }
 .preview:has(img[src$="hangman.png"]) { --frame: #303130; }
 
@@ -249,6 +250,16 @@ iframe { width: 100%; height: 72vh; border: 0; }
     font: 14px var(--mono);
     padding: 9px 12px;
     cursor: pointer;
+}
+.tools > * { height: 38px; }
+#theme {
+    appearance: none;
+    padding: 0 2.5em 0 1em;
+    background-image: linear-gradient(45deg, transparent 48%, currentColor 50% 68%, transparent 70%),
+                      linear-gradient(-45deg, transparent 48%, currentColor 50% 68%, transparent 70%);
+    background-size: 5px 6px;
+    background-position: right calc(1em + 5px) center, right 1em center;
+    background-repeat: no-repeat;
 }
 .tools option { background: var(--surface); color: var(--ink); }
 .filters { flex-wrap: wrap; margin-bottom: 24px; }
